@@ -1,19 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
+
     <item
         android:id="@+id/nav_home"
         android:icon="@drawable/ic_home"
-        android:title="@string/home" />
+        android:title="Home" />
+
+    <!-- The New Basket Item -->
     <item
         android:id="@+id/nav_basket"
-        android:icon="@drawable/ic_wash"
-        android:title="@string/basket" />
+        android:icon="@drawable/baseline_shopping_cart_24"
+        android:title="Basket" />
+
     <item
         android:id="@+id/nav_notifications"
         android:icon="@drawable/ic_notifications"
-        android:title="@string/notification" />
+        android:title="Notification" />
+
     <item
         android:id="@+id/nav_messages"
         android:icon="@drawable/ic_messages"
-        android:title="@string/message" />
+        android:title="Message" />
+
 </menu>

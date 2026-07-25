@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Colors (Slightly adjusted for dark mode if needed, but keeping original branding) -->
+    <color name="brand_primary">#3B82F6</color> <!-- Brighter blue for better contrast on dark -->
+    <color name="brand_accent">#10B981</color>
+
+    <!-- Backgrounds and Surfaces -->
+    <color name="bg_main">#0F172A</color> <!-- Slate 900 -->
+    <color name="bg_surface">#1E293B</color> <!-- Slate 800 -->
+    <color name="divider">#334155</color> <!-- Slate 700 -->
+
+    <!-- Typography & Icons -->
+    <color name="text_primary">#F8FAFC</color> <!-- Slate 50 -->
+    <color name="text_secondary">#94A3B8</color> <!-- Slate 400 -->
+
+    <!-- Feedback -->
+    <color name="error_red">#F87171</color> <!-- Lighter red for dark mode -->
+
+    <!-- Glassmorphism (Adjusted for dark background) -->
+    <color name="glass_white">#1AFFFFFF</color> <!-- Very subtle light overlay -->
+    <color name="glass_border">#26FFFFFF</color>
+    <color name="glass_border_dark">#4D000000</color>
+</resources>

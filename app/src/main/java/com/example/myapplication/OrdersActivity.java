@@ -28,6 +28,8 @@ public class OrdersActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_orders);
 
+        findViewById(R.id.btn_back).setOnClickListener(v -> finish());
+
         dbHelper = new DatabaseHelper(this);
         orderList = new ArrayList<>();
         RecyclerView rvOrders = findViewById(R.id.rv_orders);

@@ -4,8 +4,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.EditText;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
@@ -14,13 +12,6 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-
-        // Recommended RecyclerView
-        RecyclerView rvRecommended = findViewById(R.id.rv_recommended);
-        if (rvRecommended != null) {
-            rvRecommended.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
-            rvRecommended.setAdapter(new RecommendedAdapter());
-        }
 
         // Header Navigation
         if (findViewById(R.id.btn_profile) != null) {
@@ -49,12 +40,27 @@ public class MainActivity extends AppCompatActivity {
         // Service Grid Navigation
         if (findViewById(R.id.service_ironing) != null) {
             findViewById(R.id.service_ironing).setOnClickListener(v -> 
-                    startActivity(new Intent(this, ServiceDetailActivity.class)));
+                    startServiceDetail("Ironing"));
         }
 
         if (findViewById(R.id.service_wash_iron) != null) {
             findViewById(R.id.service_wash_iron).setOnClickListener(v -> 
-                    startActivity(new Intent(this, ServiceDetailActivity.class)));
+                    startServiceDetail("Wash & Iron"));
+        }
+
+        if (findViewById(R.id.service_dry_cleaning) != null) {
+            findViewById(R.id.service_dry_cleaning).setOnClickListener(v -> 
+                    startServiceDetail("Dry Cleaning"));
+        }
+
+        if (findViewById(R.id.service_wash_fold) != null) {
+            findViewById(R.id.service_wash_fold).setOnClickListener(v -> 
+                    startServiceDetail("Wash & Fold"));
+        }
+
+        if (findViewById(R.id.service_more) != null) {
+            findViewById(R.id.service_more).setOnClickListener(v -> 
+                    startActivity(new Intent(this, MoreServicesActivity.class)));
         }
 
         // Bottom Navigation
@@ -77,5 +83,11 @@ public class MainActivity extends AppCompatActivity {
                 return true;
             });
         }
+    }
+
+    private void startServiceDetail(String serviceName) {
+        Intent intent = new Intent(this, ServiceDetailActivity.class);
+        intent.putExtra("SERVICE_NAME", serviceName);
+        startActivity(intent);
     }
 }

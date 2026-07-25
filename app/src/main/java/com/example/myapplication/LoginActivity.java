@@ -27,6 +27,7 @@ public class LoginActivity extends AppCompatActivity {
         EditText etUsername = findViewById(R.id.et_username);
         EditText etPassword = findViewById(R.id.et_password);
         EditText etConfirmPassword = findViewById(R.id.et_confirm_password);
+        View cardConfirmPassword = findViewById(R.id.card_confirm_password);
         Button btnAction = findViewById(R.id.btn_action);
         TextView tvToggleMode = findViewById(R.id.tv_toggle_mode);
 
@@ -35,13 +36,13 @@ public class LoginActivity extends AppCompatActivity {
             if (isLoginMode) {
                 tvTitle.setText(R.string.welcome_back);
                 tvSubtitle.setText(R.string.sign_in_continue);
-                etConfirmPassword.setVisibility(View.GONE);
+                cardConfirmPassword.setVisibility(View.GONE);
                 btnAction.setText(R.string.login);
                 tvToggleMode.setText(R.string.dont_have_account);
             } else {
                 tvTitle.setText(R.string.create_account);
                 tvSubtitle.setText(R.string.fill_details);
-                etConfirmPassword.setVisibility(View.VISIBLE);
+                cardConfirmPassword.setVisibility(View.VISIBLE);
                 btnAction.setText(R.string.register);
                 tvToggleMode.setText(R.string.already_have_account);
             }
@@ -76,7 +77,7 @@ public class LoginActivity extends AppCompatActivity {
                         isLoginMode = true;
                         tvTitle.setText(R.string.welcome_back);
                         tvSubtitle.setText(R.string.sign_in_continue);
-                        etConfirmPassword.setVisibility(View.GONE);
+                        cardConfirmPassword.setVisibility(View.GONE);
                         btnAction.setText(R.string.login);
                         tvToggleMode.setText(R.string.dont_have_account);
                     } else {
