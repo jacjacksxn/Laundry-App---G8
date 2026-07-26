@@ -38,6 +38,7 @@
         <activity android:name=".ProfileActivity" />
         <activity android:name=".NotificationsActivity" />
         <activity android:name=".MessagesActivity" />
+        <activity android:name=".MoreServicesActivity" />
     </application>
 
 </manifest>

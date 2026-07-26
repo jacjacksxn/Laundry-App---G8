@@ -8,7 +8,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "LaundryDB";
-    private static final int DATABASE_VERSION = 6; // Bumped for Hybrid Pricing
+    private static final int DATABASE_VERSION = 7; // Bumped to 7 to fix registration schema issues
 
     public static final String TABLE_USERS = "users";
     public static final String COLUMN_USER_ID = "user_id";
