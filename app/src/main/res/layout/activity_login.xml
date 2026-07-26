@@ -45,12 +45,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="32dp"
-                android:background="@drawable/search_bar_bg"
+                android:background="@drawable/edit_text_bg"
                 android:hint="@string/username"
                 android:importantForAutofill="no"
                 android:inputType="text"
                 android:paddingHorizontal="20dp"
                 android:fontFamily="@font/sofia"
+                android:textColor="@color/text_primary"
                 app:layout_constraintTop_toBottomOf="@+id/tv_subtitle" />
 
             <EditText
@@ -58,12 +59,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="16dp"
-                android:background="@drawable/search_bar_bg"
+                android:background="@drawable/edit_text_bg"
                 android:hint="Email Address"
                 android:importantForAutofill="no"
                 android:inputType="textEmailAddress"
                 android:paddingHorizontal="20dp"
                 android:fontFamily="@font/sofia"
+                android:textColor="@color/text_primary"
                 android:visibility="gone"
                 app:layout_constraintTop_toBottomOf="@+id/et_username" />
 
@@ -72,12 +74,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="16dp"
-                android:background="@drawable/search_bar_bg"
+                android:background="@drawable/edit_text_bg"
                 android:hint="Phone Number"
                 android:importantForAutofill="no"
                 android:inputType="phone"
                 android:paddingHorizontal="20dp"
                 android:fontFamily="@font/sofia"
+                android:textColor="@color/text_primary"
                 android:visibility="gone"
                 app:layout_constraintTop_toBottomOf="@+id/et_email" />
 
@@ -86,12 +89,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="16dp"
-                android:background="@drawable/search_bar_bg"
+                android:background="@drawable/edit_text_bg"
                 android:hint="City/Town"
                 android:importantForAutofill="no"
                 android:inputType="text"
                 android:paddingHorizontal="20dp"
                 android:fontFamily="@font/sofia"
+                android:textColor="@color/text_primary"
                 android:visibility="gone"
                 app:layout_constraintTop_toBottomOf="@+id/et_phone" />
 
@@ -100,12 +104,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="16dp"
-                android:background="@drawable/search_bar_bg"
+                android:background="@drawable/edit_text_bg"
                 android:hint="House Address"
                 android:importantForAutofill="no"
                 android:inputType="text"
                 android:paddingHorizontal="20dp"
                 android:fontFamily="@font/sofia"
+                android:textColor="@color/text_primary"
                 android:visibility="gone"
                 app:layout_constraintTop_toBottomOf="@+id/et_city" />
 
@@ -114,12 +119,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="16dp"
-                android:background="@drawable/search_bar_bg"
+                android:background="@drawable/edit_text_bg"
                 android:hint="@string/password"
                 android:importantForAutofill="no"
                 android:inputType="textPassword"
                 android:paddingHorizontal="20dp"
                 android:fontFamily="@font/sofia"
+                android:textColor="@color/text_primary"
                 app:layout_constraintTop_toBottomOf="@+id/et_address" />
 
             <EditText
@@ -127,12 +133,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="16dp"
-                android:background="@drawable/search_bar_bg"
+                android:background="@drawable/edit_text_bg"
                 android:hint="Confirm Password"
                 android:importantForAutofill="no"
                 android:inputType="textPassword"
                 android:paddingHorizontal="20dp"
                 android:fontFamily="@font/sofia"
+                android:textColor="@color/text_primary"
                 android:visibility="gone"
                 app:layout_constraintTop_toBottomOf="@+id/et_password" />
 

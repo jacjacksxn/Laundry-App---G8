@@ -23,7 +23,7 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="#33000000" />
+            android:background="#4D000000" />
 
         <TextView
             android:id="@+id/tv_promo"
@@ -39,15 +39,41 @@
             android:textSize="12sp"
             android:textStyle="bold" />
 
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="bottom|start"
-            android:layout_margin="12dp"
-            android:text="First time users only"
-            android:textColor="@android:color/white"
-            android:textSize="12sp"
-            android:fontFamily="@font/sofia" />
+            android:layout_gravity="bottom"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/tv_service_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Service Name"
+                android:textColor="@android:color/white"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/lobster_2" />
+
+            <TextView
+                android:id="@+id/tv_service_price"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="GHS 0.00"
+                android:textColor="#10B981"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/sofia" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="First time users only"
+                android:textColor="@android:color/white"
+                android:textSize="10sp"
+                android:fontFamily="@font/sofia" />
+        </LinearLayout>
 
     </FrameLayout>
 

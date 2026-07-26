@@ -5,35 +5,48 @@
     android:layout_height="match_parent"
     android:background="@color/bg_main">
 
-    <ImageButton
-        android:id="@+id/btn_back"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_margin="16dp"
-        android:background="@drawable/service_icon_bg"
-        android:contentDescription="@string/cancel"
-        android:src="@drawable/ic_back"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:tint="@color/text_primary" />
+    <RelativeLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/service_icon_bg"
+            android:contentDescription="@string/cancel"
+            android:src="@drawable/ic_back"
+            app:tint="@color/text_primary" />
+
+        <ImageView
+            android:layout_width="80dp"
+            android:layout_height="40dp"
+            android:layout_centerInParent="true"
+            android:src="@drawable/wash_logo"
+            android:scaleType="centerInside" />
+    </RelativeLayout>
 
     <TextView
         android:id="@+id/basket_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="24dp"
-        android:layout_marginTop="24dp"
-        android:text="@string/basket"
+        android:layout_marginTop="8dp"
+        android:text="Checkout"
         android:textColor="@color/text_primary"
-        android:textSize="32sp"
+        android:textSize="28sp"
         android:fontFamily="@font/lobster_2"
+        android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btn_back" />
+        app:layout_constraintTop_toBottomOf="@id/header" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="16dp"
         app:layout_constraintBottom_toTopOf="@id/bottom_panel"
         app:layout_constraintTop_toBottomOf="@id/basket_title">
 
@@ -41,91 +54,170 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="24dp">
+            android:paddingHorizontal="24dp"
+            android:paddingBottom="24dp">
 
-            <LinearLayout
+            <!-- Order Summary Card -->
+            <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/search_bar_bg"
-                android:orientation="vertical"
-                android:padding="20dp">
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@color/bg_surface">
 
-                <RelativeLayout
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="2x T-Shirt"
-                        android:textColor="@color/text_primary"
-                        android:fontFamily="@font/sofia"
-                        android:textSize="16sp" />
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:text="$4.00"
-                        android:textColor="@color/text_primary"
-                        android:fontFamily="@font/sofia"
-                        android:textStyle="bold" />
-                </RelativeLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginVertical="16dp"
-                    android:background="#10000000" />
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/delivery"
+                        android:text="Order Summary"
                         android:textColor="@color/text_secondary"
+                        android:textSize="12sp"
+                        android:textAllCaps="true"
+                        android:letterSpacing="0.1"
                         android:fontFamily="@font/sofia" />
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp">
+                        <TextView
+                            android:id="@+id/tv_basket_service_name"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Wash &amp; Iron Service"
+                            android:textColor="@color/text_primary"
+                            android:fontFamily="@font/sofia"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:id="@+id/tv_basket_service_price"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:text="GHS 25.00"
+                            android:textColor="@color/text_primary"
+                            android:fontFamily="@font/sofia" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Delivery Fee"
+                            android:textColor="@color/text_secondary"
+                            android:fontFamily="@font/sofia"
+                            android:textSize="14sp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:text="GHS 5.00"
+                            android:textColor="@color/text_secondary"
+                            android:fontFamily="@font/sofia" />
+                    </RelativeLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="16dp"
+                        android:background="@color/divider" />
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:text="$2.00"
-                        android:textColor="@color/text_primary"
+                        android:text="Pickup details"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp"
+                        android:textAllCaps="true"
                         android:fontFamily="@font/sofia" />
-                </RelativeLayout>
 
-            </LinearLayout>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Tomorrow, 10:00 AM - 12:00 PM"
+                        android:textColor="@color/brand_primary"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/sofia" />
 
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Payment Methods -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="32dp"
-                android:text="@string/pickup_details"
+                android:text="Select Payment Method"
                 android:textColor="@color/text_primary"
                 android:textSize="18sp"
                 android:fontFamily="@font/lobster_2"
                 android:textStyle="bold" />
 
+            <RadioGroup
+                android:id="@+id/rg_payment_methods"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+
+                <RadioButton
+                    android:id="@+id/rb_momo"
+                    android:layout_width="match_parent"
+                    android:layout_height="72dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/edit_text_bg"
+                    android:button="@null"
+                    android:checked="true"
+                    android:drawableStart="@android:drawable/ic_dialog_dialer"
+                    android:drawablePadding="16dp"
+                    android:paddingHorizontal="20dp"
+                    android:text="Mobile Money (MTN / Telecel / AirtelTigo)"
+                    android:textColor="@color/text_primary"
+                    android:fontFamily="@font/sofia" />
+
+                <RadioButton
+                    android:id="@+id/rb_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="72dp"
+                    android:background="@drawable/edit_text_bg"
+                    android:button="@null"
+                    android:drawableStart="@android:drawable/ic_menu_agenda"
+                    android:drawablePadding="16dp"
+                    android:paddingHorizontal="20dp"
+                    android:text="Credit or Debit Card (Visa / Mastercard)"
+                    android:textColor="@color/text_primary"
+                    android:fontFamily="@font/sofia" />
+
+            </RadioGroup>
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/search_bar_bg"
-                android:padding="20dp"
-                android:gravity="center_vertical">
-
+                android:layout_marginTop="24dp"
+                android:background="@drawable/glass_background"
+                android:padding="16dp"
+                android:gravity="center"
+                android:orientation="horizontal">
                 <ImageView
-                    android:layout_width="31dp"
-                    android:layout_height="24dp"
-                    android:contentDescription="@string/pickup_details"
-                    android:src="@android:drawable/ic_menu_today"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/baseline_check_24"
                     app:tint="@color/brand_accent" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:text="Tomorrow, 10 AM - 12 PM"
-                    android:textColor="@color/text_primary"
+                    android:layout_marginStart="8dp"
+                    android:text="Secure 256-bit SSL Encrypted Payment"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
                     android:fontFamily="@font/sofia" />
             </LinearLayout>
 
@@ -137,7 +229,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/bg_surface"
-        android:elevation="16dp"
+        android:elevation="24dp"
         android:orientation="vertical"
         android:padding="24dp"
         app:layout_constraintBottom_toBottomOf="parent">
@@ -149,16 +241,17 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/total"
+                android:text="Total Amount"
                 android:textColor="@color/text_secondary"
                 android:fontFamily="@font/sofia"
                 android:textSize="16sp" />
             <TextView
+                android:id="@+id/tv_total_price"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
-                android:text="$6.00"
-                android:textColor="@color/text_primary"
+                android:text="GHS 30.00"
+                android:textColor="@color/brand_primary"
                 android:textSize="24sp"
                 android:fontFamily="@font/lobster_2"
                 android:textStyle="bold" />
@@ -168,7 +261,7 @@
             android:id="@+id/btn_pay"
             android:layout_width="match_parent"
             android:layout_height="64dp"
-            android:text="@string/pay_now"
+            android:text="Confirm &amp; Pay"
             android:textAllCaps="false"
             android:textSize="18sp"
             android:fontFamily="@font/sofia"

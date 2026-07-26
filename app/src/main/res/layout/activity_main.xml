@@ -202,8 +202,11 @@
 
                     <!-- Dry Clean -->
                     <LinearLayout
+                        android:id="@+id/service_dry_cleaning"
                         android:layout_width="80dp"
                         android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:gravity="center"
                         android:orientation="vertical">
 
@@ -228,8 +231,11 @@
 
                     <!-- Wash & Fold -->
                     <LinearLayout
+                        android:id="@+id/service_wash_fold"
                         android:layout_width="80dp"
                         android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:gravity="center"
                         android:orientation="vertical">
 
@@ -254,8 +260,11 @@
 
                     <!-- More -->
                     <LinearLayout
+                        android:id="@+id/service_more"
                         android:layout_width="80dp"
                         android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:gravity="center"
                         android:orientation="vertical">
 

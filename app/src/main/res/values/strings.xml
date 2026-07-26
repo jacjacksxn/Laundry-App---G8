@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Laundry Group 8</string>
+    <string name="app_name">Washly</string>
 
     <!-- MainActivity -->
     <string name="discover">Discover</string>
@@ -10,11 +10,21 @@
     <string name="wash_iron">Wash &amp; Iron</string>
     <string name="dry_cleaning">Dry Cleaning</string>
     <string name="wash_fold">Wash &amp; Fold</string>
+    <string name="bulk_wash">Bulk Wash</string>
+    <string name="shoe_care">Shoe Care</string>
     <string name="more">More</string>
     <string name="recommended">Recommended</string>
 
+    <!-- Pricing -->
+    <string name="price_ironing">GHS 10.00 / Item</string>
+    <string name="price_wash_iron">GHS 25.00 / kg</string>
+    <string name="price_dry_cleaning">GHS 30.00 / Item</string>
+    <string name="price_wash_fold">GHS 20.00 / kg</string>
+    <string name="price_bulk_wash">GHS 50.00 / Load</string>
+    <string name="price_shoe_care">GHS 20.00 / Pair</string>
+
     <!-- Login/Register Activity -->
-    <string name="welcome_back">Welcome Back</string>
+    <string name="welcome_back">Welcome to Washly</string>
     <string name="sign_in_continue">Sign in to continue</string>
     <string name="create_account">Create Account</string>
     <string name="fill_details">Fill in details to join us</string>
@@ -48,7 +58,7 @@
 
     <!-- Item Order -->
     <string name="service_name_hint">Service Name</string>
-    <string name="price_format">$%1$.2f</string>
+    <string name="price_format">GHS %1$.2f</string>
     <string name="status_hint">Status</string>
 
     <!-- Dialog Order -->
@@ -58,11 +68,11 @@
     <string name="save">Save</string>
 
     <!-- Splash -->
-    <string name="laundry_group_8">Laundry Group 8</string>
+    <string name="laundry_group_8">Washly</string>
 
     <!-- Service Detail -->
-    <string name="papa_laundry">Papa Laundry</string>
-    <string name="location_sample">JL. Kenangan saat bersamamu (1.3 km)</string>
+    <string name="papa_laundry">Washly Premier Service</string>
+    <string name="location_sample">Washly Hub (1.3 km)</string>
     <string name="five_stars">5 Stars</string>
     <string name="work_period">Work Period</string>
     <string name="weekly">Weekly</string>
@@ -85,6 +95,9 @@
     <string name="total">Total</string>
     <string name="pay_now">Pay Now</string>
     <string name="pickup_details">Pickup details</string>
+    <string name="select_payment">Select Payment Method</string>
+    <string name="momo">Mobile Money</string>
+    <string name="card">Credit/Debit Card</string>
 
     <!-- Tracking -->
     <string name="status">Status</string>
