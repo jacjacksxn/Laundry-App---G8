@@ -40,7 +40,15 @@ public class ProfileActivity extends AppCompatActivity {
             if (c != null && c.moveToFirst()) {
                 tvName.setText(user);
                 tvEmail.setText(c.getString(c.getColumnIndexOrThrow(DatabaseHelper.COLUMN_EMAIL)));
-                tvPhone.setText(c.getString(c.getColumnIndexOrThrow(DatabaseHelper.COLUMN_PHONE)));
+                
+                String phone = c.getString(c.getColumnIndexOrThrow(DatabaseHelper.COLUMN_PHONE));
+                // Show "washly" if the number matches the support/admin number
+                if (phone != null && (phone.contains("23354257676223") || phone.equals("+23354257676223"))) {
+                    tvPhone.setText("washly");
+                } else {
+                    tvPhone.setText(phone);
+                }
+
                 tvCity.setText(c.getString(c.getColumnIndexOrThrow(DatabaseHelper.COLUMN_CITY)));
                 tvAddress.setText(c.getString(c.getColumnIndexOrThrow(DatabaseHelper.COLUMN_ADDRESS)));
                 c.close();

@@ -17,7 +17,6 @@ import androidx.appcompat.app.AppCompatActivity;
 public class LoginActivity extends AppCompatActivity {
     DatabaseHelper db;
     EditText etUser, etPass, etConfirm, etEmail, etPhone, etCity, etAddress;
-    View cardEmail, cardPhone, cardCity, cardAddress, cardConfirm;
     TextView tvTitle, tvSub, tvToggle;
     Button btn;
     boolean isLogin = true; // State tracker: true for Login, false for Register
@@ -44,13 +43,6 @@ public class LoginActivity extends AppCompatActivity {
         etAddress = findViewById(R.id.et_address);
         etPass = findViewById(R.id.et_password);
         etConfirm = findViewById(R.id.et_confirm_password);
-        
-        cardEmail = findViewById(R.id.card_email);
-        cardPhone = findViewById(R.id.card_phone);
-        cardCity = findViewById(R.id.card_city);
-        cardAddress = findViewById(R.id.card_address);
-        cardConfirm = findViewById(R.id.card_confirm_password);
-
         tvTitle = findViewById(R.id.tv_title);
         tvSub = findViewById(R.id.tv_subtitle);
         tvToggle = findViewById(R.id.tv_toggle_mode);
@@ -63,13 +55,13 @@ public class LoginActivity extends AppCompatActivity {
         tvTitle.setText(isLogin ? R.string.welcome_back : R.string.create_account);
         tvSub.setText(isLogin ? R.string.sign_in_continue : R.string.fill_details);
         
-        // Registration extra fields visibility (updated to use Cards)
+        // Registration extra fields visibility
         int visibility = isLogin ? View.GONE : View.VISIBLE;
-        if (cardEmail != null) cardEmail.setVisibility(visibility);
-        if (cardPhone != null) cardPhone.setVisibility(visibility);
-        if (cardCity != null) cardCity.setVisibility(visibility);
-        if (cardAddress != null) cardAddress.setVisibility(visibility);
-        if (cardConfirm != null) cardConfirm.setVisibility(visibility);
+        etEmail.setVisibility(visibility);
+        etPhone.setVisibility(visibility);
+        etCity.setVisibility(visibility);
+        etAddress.setVisibility(visibility);
+        etConfirm.setVisibility(visibility);
 
         btn.setText(isLogin ? R.string.login : R.string.register);
         tvToggle.setText(isLogin ? R.string.dont_have_account : R.string.already_have_account);

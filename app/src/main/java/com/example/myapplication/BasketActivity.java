@@ -43,7 +43,7 @@ public class BasketActivity extends AppCompatActivity {
             btnPay.setOnClickListener(v -> {
                 String paymentMethod = "Payment Method";
                 if (rgPayment != null) {
-                    int selectedId  = rgPayment.getCheckedRadioButtonId();
+                    int selectedId = rgPayment.getCheckedRadioButtonId();
                     RadioButton rb = findViewById(selectedId);
                     if (rb != null) {
                         paymentMethod = rb.getText().toString();

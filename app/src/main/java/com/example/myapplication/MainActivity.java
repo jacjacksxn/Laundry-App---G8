@@ -1,11 +1,15 @@
 package com.example.myapplication;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.PopupMenu;
+import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -15,7 +19,48 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        
+        // Apply theme before setContentView
+        SharedPreferences pref = getSharedPreferences("ThemePrefs", MODE_PRIVATE);
+        boolean isDarkMode = pref.getBoolean("dark_mode", false);
+        AppCompatDelegate.setDefaultNightMode(isDarkMode ? 
+                AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
+        
         setContentView(R.layout.activity_main);
+
+        // Menu Popup for Dark Mode and About Us
+        View btnMenu = findViewById(R.id.btn_menu);
+        if (btnMenu != null) {
+            btnMenu.setOnClickListener(v -> {
+                PopupMenu popup = new PopupMenu(this, v);
+                boolean currentDark = pref.getBoolean("dark_mode", false);
+                
+                // Toggle text based on current state
+                popup.getMenu().add(0, 1, 0, currentDark ? "Switch to Light Mode" : "Switch to Dark Mode");
+                popup.getMenu().add(0, 2, 1, "About Washly");
+                
+                popup.setOnMenuItemClickListener(item -> {
+                    if (item.getItemId() == 1) {
+                        // Handle Dark Mode Toggle
+                        boolean newMode = !currentDark;
+                        pref.edit().putBoolean("dark_mode", newMode).apply();
+                        AppCompatDelegate.setDefaultNightMode(newMode ? 
+                                AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
+                        return true;
+                    } else if (item.getItemId() == 2) {
+                        // Handle About Us
+                        new AlertDialog.Builder(this)
+                                .setTitle("About Washly")
+                                .setMessage("created by a bunch of lazy asses")
+                                .setPositiveButton("OK", null)
+                                .show();
+                        return true;
+                    }
+                    return false;
+                });
+                popup.show();
+            });
+        }
 
         // Recommended RecyclerView
         RecyclerView rvRecommended = findViewById(R.id.rv_recommended);
@@ -48,10 +93,10 @@ public class MainActivity extends AppCompatActivity {
                     startActivity(new Intent(this, ServiceDetailActivity.class)));
         }
 
-        // Service Grid Navigation - All services functional with correct images
+        // Service Grid Navigation
         setupServiceClick(R.id.service_ironing, getString(R.string.ironing), R.drawable.iron);
         setupServiceClick(R.id.service_wash_iron, getString(R.string.wash_iron), R.drawable.wash_iron);
-        setupServiceClick(R.id.service_dry_cleaning, getString(R.string.dry_cleaning), R.drawable.washly_ui);
+        setupServiceClick(R.id.service_dry_cleaning, getString(R.string.dry_cleaning), R.drawable.ic_dry_clean);
         setupServiceClick(R.id.service_wash_fold, getString(R.string.wash_fold), R.drawable.wash_fold);
 
         // More Services Popup
@@ -66,14 +111,9 @@ public class MainActivity extends AppCompatActivity {
                 
                 popup.setOnMenuItemClickListener(item -> {
                     String title = item.getTitle().toString();
-                    int img = R.drawable.washly_ui; // Default
-                    
-                    if (title.equals(getString(R.string.bulk_wash))) {
-                        img = R.drawable.bulk_wash;
-                    } else if (title.equals(getString(R.string.shoe_care))) {
-                        img = R.drawable.shoe_care;
-                    }
-                    
+                    int img = R.drawable.washly_ui;
+                    if (title.equals(getString(R.string.bulk_wash))) img = R.drawable.bulk_wash;
+                    else if (title.equals(getString(R.string.shoe_care))) img = R.drawable.shoe_care;
                     openServiceDetail(title, img);
                     return true;
                 });
@@ -86,9 +126,8 @@ public class MainActivity extends AppCompatActivity {
         if (bottomNav != null) {
             bottomNav.setOnItemSelectedListener(item -> {
                 int id = item.getItemId();
-                if (id == R.id.nav_home) {
-                    return true;
-                } else if (id == R.id.nav_basket) {
+                if (id == R.id.nav_home) return true;
+                else if (id == R.id.nav_basket) {
                     startActivity(new Intent(this, BasketActivity.class));
                     return true;
                 } else if (id == R.id.nav_notifications) {

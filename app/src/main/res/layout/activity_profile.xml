@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://tools.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_main"
-    tools:context=".ProfileActivity">
+    android:background="@color/bg_main">
 
     <!-- Back Button -->
     <com.google.android.material.card.MaterialCardView
@@ -26,7 +24,6 @@
             android:layout_height="24dp"
             android:layout_gravity="center"
             android:src="@drawable/ic_back"
-            android:contentDescription="Go Back"
             app:tint="@color/text_primary" />
     </com.google.android.material.card.MaterialCardView>
 
@@ -54,7 +51,7 @@
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="100dp"
                     android:layout_height="100dp"
-                    app:cardBackgroundColor="@color/divider"
+                    app:cardBackgroundColor="@color/icon_container_bg"
                     app:cardCornerRadius="50dp"
                     app:cardElevation="0dp"
                     app:strokeWidth="0dp">
@@ -64,7 +61,6 @@
                         android:layout_height="48dp"
                         android:layout_gravity="center"
                         android:src="@drawable/baseline_person_24"
-                        android:contentDescription="Profile Picture"
                         app:tint="@color/brand_accent" />
                 </com.google.android.material.card.MaterialCardView>
 
@@ -83,7 +79,8 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="24dp"
+                android:layout_marginHorizontal="24dp"
+                android:layout_marginTop="24dp"
                 app:cardBackgroundColor="@color/bg_surface"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="4dp"
@@ -108,7 +105,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="example@mail.com"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/text_details"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -131,7 +128,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="+233 00 000 0000"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/text_details"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -141,7 +138,6 @@
                         android:layout_marginVertical="12dp"
                         android:background="@color/divider" />
 
-                    <!-- Added City -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -155,7 +151,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="City Name"
-                        android:textColor="@color/text_primary"
+                        android:textColor="@color/text_details"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -165,11 +161,10 @@
                         android:layout_marginVertical="12dp"
                         android:background="@color/divider" />
 
-                    <!-- Added Address -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="House Address"
+                        android:text="Home Address"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp" />
 
@@ -178,10 +173,39 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Address Detail"
-                        android:textColor="@color/text_primary"
+                        android:text="Street Address"
+                        android:textColor="@color/text_details"
                         android:textSize="16sp"
                         android:textStyle="bold" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Settings Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="24dp"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/bg_surface"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Account"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp"
+                        android:textAllCaps="true"
+                        android:letterSpacing="0.1" />
 
                     <Button
                         android:id="@+id/btn_logout"

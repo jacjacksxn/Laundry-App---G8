@@ -12,6 +12,7 @@
     <!-- Typography & Icons -->
     <color name="text_primary">#1E293B</color>
     <color name="text_secondary">#64748B</color>
+    <color name="text_details">#334155</color>
 
     <!-- Feedback -->
     <color name="error_red">#EF4444</color>
@@ -20,4 +21,8 @@
     <color name="glass_white">#F2FFFFFF</color>
     <color name="glass_border">#33FFFFFF</color>
     <color name="glass_border_dark">#33000000</color>
+
+    <!-- Card Backgrounds -->
+    <color name="card_bg">#FFFFFF</color>
+    <color name="icon_container_bg">#F1F5F9</color>
 </resources>

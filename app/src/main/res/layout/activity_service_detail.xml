@@ -214,15 +214,19 @@
                 android:orientation="horizontal">
 
                 <ImageView
+                    android:id="@+id/btn_call"
                     android:layout_width="56dp"
                     android:layout_height="56dp"
                     android:background="@drawable/search_bar_bg"
-                    android:contentDescription="@string/cancel"
+                    android:contentDescription="@string/support"
                     android:padding="16dp"
                     android:src="@drawable/ic_call"
+                    android:clickable="true"
+                    android:focusable="true"
                     app:tint="@color/brand_primary" />
 
                 <ImageView
+                    android:id="@+id/btn_whatsapp"
                     android:layout_width="56dp"
                     android:layout_height="56dp"
                     android:layout_marginStart="12dp"
@@ -230,6 +234,8 @@
                     android:contentDescription="@string/message"
                     android:padding="16dp"
                     android:src="@drawable/ic_chat"
+                    android:clickable="true"
+                    android:focusable="true"
                     app:tint="@color/brand_primary" />
 
                 <Button

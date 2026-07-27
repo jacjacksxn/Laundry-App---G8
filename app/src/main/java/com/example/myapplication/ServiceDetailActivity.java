@@ -1,9 +1,13 @@
 package com.example.myapplication;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class ServiceDetailActivity extends AppCompatActivity {
@@ -31,9 +35,22 @@ public class ServiceDetailActivity extends AppCompatActivity {
             ivIllustration.setImageResource(imageRes);
         }
 
+        // Call Button Intent
+        View btnCall = findViewById(R.id.btn_call);
+        if (btnCall != null) {
+            btnCall.setOnClickListener(this::onCallClick);
+        }
+
+        // WhatsApp Button Intent
+        View btnWhatsapp = findViewById(R.id.btn_whatsapp);
+        if (btnWhatsapp != null) {
+            btnWhatsapp.setOnClickListener(this::onMessageClick);
+        }
+
         // Confirm action - Pass details to Basket
-        if (findViewById(R.id.btnContinue) != null) {
-            findViewById(R.id.btnContinue).setOnClickListener(v -> {
+        Button btnContinue = findViewById(R.id.btnContinue);
+        if (btnContinue != null) {
+            btnContinue.setOnClickListener(v -> {
                 Intent intent = new Intent(this, BasketActivity.class);
                 intent.putExtra("SERVICE_NAME", serviceName != null ? serviceName : "Washly Service");
                 
@@ -58,6 +75,24 @@ public class ServiceDetailActivity extends AppCompatActivity {
                 }
                 startActivity(intent);
             });
+        }
+    }
+
+    public void onCallClick(View v) {
+        Intent intent = new Intent(Intent.ACTION_DIAL);
+        intent.setData(Uri.parse("tel:+23354257676223"));
+        startActivity(intent);
+    }
+
+    public void onMessageClick(View v) {
+        String phoneNumber = "23354257676223"; // No + for WhatsApp URI
+        String url = "https://api.whatsapp.com/send?phone=" + phoneNumber;
+        try {
+            Intent i = new Intent(Intent.ACTION_VIEW);
+            i.setData(Uri.parse(url));
+            startActivity(i);
+        } catch (Exception e) {
+            Toast.makeText(this, "WhatsApp not installed", Toast.LENGTH_SHORT).show();
         }
     }
 }

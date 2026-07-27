@@ -2,9 +2,13 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.MyApplication" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
         <item name="colorSecondary">@color/brand_accent</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
         <item name="android:windowBackground">@color/bg_main</item>
         <item name="colorSurface">@color/bg_surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
@@ -16,7 +20,7 @@
     </style>
 
     <style name="ExpandedTitle" parent="TextAppearance.Material3.HeadlineLarge">
-        <item name="android:textColor">@color/bg_surface</item>
+        <item name="android:textColor">@color/text_primary</item>
         <item name="android:textStyle">bold</item>
     </style>
 </resources>

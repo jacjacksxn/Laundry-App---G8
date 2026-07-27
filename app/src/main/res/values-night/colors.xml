@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand Colors -->
+    <!-- Brand Colors - Keep consistent but maybe slightly brighter for visibility -->
     <color name="brand_primary">#3B82F6</color>
     <color name="brand_accent">#10B981</color>
 
@@ -12,12 +12,16 @@
     <!-- Typography & Icons -->
     <color name="text_primary">#F8FAFC</color>
     <color name="text_secondary">#94A3B8</color>
+    <color name="text_details">#CBD5E1</color>
 
     <!-- Feedback -->
     <color name="error_red">#F87171</color>
 
-    <!-- Glassmorphism -->
+    <!-- Glassmorphism - adjusted for dark -->
     <color name="glass_white">#1AFFFFFF</color>
     <color name="glass_border">#26FFFFFF</color>
-    <color name="glass_border_dark">#4D000000</color>
+
+    <!-- Card Backgrounds -->
+    <color name="card_bg">#1E293B</color>
+    <color name="icon_container_bg">#334155</color>
 </resources>
