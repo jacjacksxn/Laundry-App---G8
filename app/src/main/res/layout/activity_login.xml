@@ -114,34 +114,54 @@
                 android:visibility="gone"
                 app:layout_constraintTop_toBottomOf="@+id/et_city" />
 
-            <EditText
-                android:id="@+id/et_password"
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_password"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:background="@drawable/edit_text_bg"
-                android:hint="@string/password"
-                android:importantForAutofill="no"
-                android:inputType="textPassword"
-                android:paddingHorizontal="20dp"
-                android:fontFamily="@font/sofia"
-                android:textColor="@color/text_primary"
-                app:layout_constraintTop_toBottomOf="@+id/et_address" />
+                app:hintEnabled="false"
+                app:passwordToggleEnabled="true"
+                app:passwordToggleTint="@color/text_secondary"
+                app:boxBackgroundMode="none"
+                app:layout_constraintTop_toBottomOf="@+id/et_address">
 
-            <EditText
-                android:id="@+id/et_confirm_password"
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_password"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:background="@drawable/edit_text_bg"
+                    android:hint="@string/password"
+                    android:importantForAutofill="no"
+                    android:inputType="textPassword"
+                    android:paddingHorizontal="20dp"
+                    android:fontFamily="@font/sofia"
+                    android:textColor="@color/text_primary" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_confirm_password"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:background="@drawable/edit_text_bg"
-                android:hint="Confirm Password"
-                android:importantForAutofill="no"
-                android:inputType="textPassword"
-                android:paddingHorizontal="20dp"
-                android:fontFamily="@font/sofia"
-                android:textColor="@color/text_primary"
                 android:visibility="gone"
-                app:layout_constraintTop_toBottomOf="@+id/et_password" />
+                app:hintEnabled="false"
+                app:passwordToggleEnabled="true"
+                app:passwordToggleTint="@color/text_secondary"
+                app:boxBackgroundMode="none"
+                app:layout_constraintTop_toBottomOf="@+id/til_password">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_confirm_password"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:background="@drawable/edit_text_bg"
+                    android:hint="Confirm Password"
+                    android:importantForAutofill="no"
+                    android:inputType="textPassword"
+                    android:paddingHorizontal="20dp"
+                    android:fontFamily="@font/sofia"
+                    android:textColor="@color/text_primary" />
+            </com.google.android.material.textfield.TextInputLayout>
 
             <Button
                 android:id="@+id/btn_action"
@@ -155,7 +175,7 @@
                 android:textSize="18sp"
                 android:fontFamily="@font/sofia"
                 app:backgroundTint="@null"
-                app:layout_constraintTop_toBottomOf="@+id/et_confirm_password" />
+                app:layout_constraintTop_toBottomOf="@+id/til_confirm_password" />
 
             <TextView
                 android:id="@+id/tv_toggle_mode"

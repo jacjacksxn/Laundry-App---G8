@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The background color -->
+    <item android:drawable="@color/bg_main" />
+
+    <!-- The logo centered, matching the layout size -->
+    <item
+        android:drawable="@drawable/wash_logo"
+        android:gravity="center"
+        android:width="300dp"
+        android:height="180dp" />
+</layer-list>

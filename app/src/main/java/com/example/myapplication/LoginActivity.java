@@ -155,10 +155,13 @@ public class LoginActivity extends AppCompatActivity {
         }
     }
 
-    // Stores the username in SharedPreferences so ProfileActivity knows who it is
+    // Stores the username in SharedPreferences so ProfileActivity knows who it is and also saves current timestamp for 12hr session management
     void saveSession(String username) {
         SharedPreferences pref = getSharedPreferences("UserPrefs", Context.MODE_PRIVATE);
-        pref.edit().putString("logged_user", username).apply();
+        SharedPreferences.Editor editor = pref.edit();
+        editor.putString("logged_user", username);
+        editor.putLong("login_time", System.currentTimeMillis());
+        editor.apply();
     }
 
     // Simple helper for Toast messages

@@ -15,6 +15,13 @@
 
     <style name="Theme.MyApplication" parent="Base.Theme.MyApplication" />
 
+    <!-- Splash Screen Theme: Disabled the system preview to remove the circular "pop-up" -->
+    <style name="Theme.App.Splash" parent="Theme.MyApplication">
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowBackground">@color/bg_main</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
     <style name="GlassCard" parent="">
         <item name="android:background">@drawable/glass_background</item>
     </style>
