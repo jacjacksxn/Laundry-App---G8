@@ -48,7 +48,7 @@
 
     <!-- Item Order -->
     <string name="service_name_hint">Service Name</string>
-    <string name="price_format">$%1$.2f</string>
+    <string name="price_format">GH₵ %1$.2f</string>
     <string name="status_hint">Status</string>
 
     <!-- Dialog Order -->

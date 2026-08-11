@@ -73,6 +73,7 @@ public class OrdersActivity extends AppCompatActivity {
     }
 
     private void loadOrders() {
+        String currentUser = getSharedPreferences("LaundryApp", MODE_PRIVATE).getString("username", "User");
         orderList.clear();
         Cursor cursor = dbHelper.getAllOrders();
         if (cursor.moveToFirst()) {
@@ -81,9 +82,13 @@ public class OrdersActivity extends AppCompatActivity {
                         cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_ID)),
                         cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_SERVICE)),
                         cursor.getDouble(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_PRICE)),
-                        cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_STATUS))
+                        cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_STATUS)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_ORDER_USER))
                 );
-                orderList.add(order);
+                // For users, show only their orders
+                if (order.getUsername().equals(currentUser)) {
+                    orderList.add(order);
+                }
             } while (cursor.moveToNext());
         }
         cursor.close();
@@ -91,6 +96,7 @@ public class OrdersActivity extends AppCompatActivity {
     }
 
     private void searchOrders(String query) {
+        String currentUser = getSharedPreferences("LaundryApp", MODE_PRIVATE).getString("username", "User");
         orderList.clear();
         Cursor cursor = dbHelper.searchOrders(query);
         if (cursor.moveToFirst()) {
@@ -99,9 +105,12 @@ public class OrdersActivity extends AppCompatActivity {
                         cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_ID)),
                         cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_SERVICE)),
                         cursor.getDouble(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_PRICE)),
-                        cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_STATUS))
+                        cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_STATUS)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_ORDER_USER))
                 );
-                orderList.add(order);
+                if (order.getUsername().equals(currentUser)) {
+                    orderList.add(order);
+                }
             } while (cursor.moveToNext());
         }
         cursor.close();
@@ -136,9 +145,10 @@ public class OrdersActivity extends AppCompatActivity {
             }
 
             double price = Double.parseDouble(priceStr);
+            String currentUser = getSharedPreferences("LaundryApp", MODE_PRIVATE).getString("username", "User");
 
             if (order == null) {
-                dbHelper.insertOrder(service, price, status);
+                dbHelper.insertOrder(service, price, status, currentUser);
                 Toast.makeText(this, R.string.order_added, Toast.LENGTH_SHORT).show();
             } else {
                 dbHelper.updateOrder(order.getId(), service, price, status);

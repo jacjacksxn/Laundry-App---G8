@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://tools.android.com/tools"
     android:layout_width="match_parent"
@@ -8,15 +7,15 @@
     android:background="@color/bg_main"
     tools:context=".OrderTrackingActivity">
 
-    <!-- Top Action Bar / Back Button -->
+    <!-- Header Section -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/btn_back"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
         android:layout_marginStart="24dp"
         android:layout_marginTop="24dp"
         app:cardBackgroundColor="@color/bg_surface"
-        app:cardCornerRadius="20dp"
+        app:cardCornerRadius="12dp"
         app:cardElevation="2dp"
         app:strokeWidth="0dp"
         app:layout_constraintStart_toStartOf="parent"
@@ -26,201 +25,287 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:layout_gravity="center"
-            android:contentDescription="Go Back"
             android:src="@drawable/ic_back"
+            android:contentDescription="Go Back"
             app:tint="@color/text_primary" />
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Page Title -->
     <TextView
         android:id="@+id/tvTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="24dp"
         android:layout_marginTop="24dp"
-        android:text="Status"
+        android:text="Track Order"
         android:textColor="@color/text_primary"
         android:textSize="28sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/btn_back" />
 
-    <!-- Timeline Container Card -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardTimeline"
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginTop="24dp"
-        app:cardBackgroundColor="@color/bg_surface"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="4dp"
-        app:strokeWidth="0dp"
-        app:layout_constraintTop_toBottomOf="@id/tvTitle"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="24dp">
-
-            <!-- Vertical Timeline Track Indicators -->
-            <!-- Line 1 (Active line between Step 1 & 2) -->
-            <View
-                android:id="@+id/line1"
-                android:layout_width="4dp"
-                android:layout_height="60dp"
-                android:layout_below="@id/step1_circle"
-                android:layout_alignStart="@id/step1_circle"
-                android:layout_alignEnd="@id/step1_circle"
-                android:layout_marginStart="14dp"
-                android:layout_marginEnd="14dp"
-                android:background="@color/brand_accent" />
-
-            <!-- Line 2 (Inactive line between Step 2 & 3) -->
-            <View
-                android:id="@+id/line2"
-                android:layout_width="4dp"
-                android:layout_height="60dp"
-                android:layout_below="@id/step2_circle"
-                android:layout_alignStart="@id/step2_circle"
-                android:layout_alignEnd="@id/step2_circle"
-                android:layout_marginStart="14dp"
-                android:layout_marginEnd="14dp"
-                android:background="@color/divider" />
-
-            <!-- STEP 1: Order Received (Completed) -->
-            <FrameLayout
-                android:id="@+id/step1_circle"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:background="@drawable/shape_circle_active">
-                <ImageView
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/baseline_check_24"
-                    app:tint="@android:color/white" />
-            </FrameLayout>
-
-            <TextView
-                android:id="@+id/tvStep1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_toEndOf="@id/step1_circle"
-                android:layout_alignTop="@id/step1_circle"
-                android:layout_alignBottom="@id/step1_circle"
-                android:layout_marginStart="16dp"
-                android:gravity="center_vertical"
-                android:text="Order Received"
-                android:textColor="@color/text_primary"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <!-- STEP 2: Washing (Active/In Progress) -->
-            <FrameLayout
-                android:id="@+id/step2_circle"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:layout_below="@id/step1_circle"
-                android:layout_marginTop="60dp"
-                android:background="@drawable/shape_circle_active">
-                <ImageView
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/baseline_local_laundry_service_24"
-                    app:tint="@android:color/white" />
-            </FrameLayout>
-
-            <TextView
-                android:id="@+id/tvStep2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_toEndOf="@id/step2_circle"
-                android:layout_alignTop="@id/step2_circle"
-                android:layout_alignBottom="@id/step2_circle"
-                android:layout_marginStart="16dp"
-                android:gravity="center_vertical"
-                android:text="Washing"
-                android:textColor="@color/text_primary"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <!-- STEP 3: Delivering (Pending) -->
-            <FrameLayout
-                android:id="@+id/step3_circle"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:layout_below="@id/step2_circle"
-                android:layout_marginTop="60dp"
-                android:background="@drawable/shape_circle_inactive">
-                <ImageView
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/baseline_local_shipping_24"
-                    app:tint="@color/text_secondary" />
-            </FrameLayout>
-
-            <TextView
-                android:id="@+id/tvStep3"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_toEndOf="@id/step3_circle"
-                android:layout_alignTop="@id/step3_circle"
-                android:layout_alignBottom="@id/step3_circle"
-                android:layout_marginStart="16dp"
-                android:gravity="center_vertical"
-                android:text="Delivering"
-                android:textColor="@color/text_secondary"
-                android:textSize="16sp" />
-        </RelativeLayout>
-    </com.google.android.material.card.MaterialCardView>
-
-    <!-- Support Section Footer Card -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardSupport"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="24dp"
-        app:cardBackgroundColor="@color/bg_surface"
-        app:cardCornerRadius="24dp"
-        app:cardElevation="4dp"
-        app:strokeWidth="0dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:clipToPadding="false"
+        android:paddingBottom="24dp"
+        app:layout_constraintBottom_toTopOf="@id/cardSupport"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/selectableItemBackground"
-            android:clickable="true"
-            android:focusable="true"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp">
+
+            <!-- Summary Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:cardBackgroundColor="@color/brand_primary"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="4dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Amount Paid"
+                        android:textColor="#E0F2FE"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tv_tracking_amount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="GH₵ 0.00"
+                        android:textColor="@android:color/white"
+                        android:textSize="26sp"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="16dp"
+                        android:background="#40FFFFFF" />
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/tv_tracking_method"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Paid via App Wallet"
+                            android:textColor="#E0F2FE"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tv_tracking_status_badge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:text="Processing"
+                            android:textColor="@android:color/white"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                    </RelativeLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Status Timeline -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:text="Order Status"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/bg_surface"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="24dp">
+
+                    <!-- Timeline Lines -->
+                    <View
+                        android:id="@+id/line1"
+                        android:layout_width="2dp"
+                        android:layout_height="60dp"
+                        android:layout_below="@id/step1_indicator"
+                        android:layout_centerHorizontal="false"
+                        android:layout_marginStart="15dp"
+                        android:background="@color/brand_accent" />
+
+                    <View
+                        android:id="@+id/line2"
+                        android:layout_width="2dp"
+                        android:layout_height="60dp"
+                        android:layout_below="@id/step2_indicator"
+                        android:layout_centerHorizontal="false"
+                        android:layout_marginStart="15dp"
+                        android:background="@color/divider" />
+
+                    <!-- Step 1 -->
+                    <ImageView
+                        android:id="@+id/step1_indicator"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:background="@drawable/shape_circle_active"
+                        android:padding="8dp"
+                        android:src="@drawable/baseline_check_24"
+                        app:tint="@android:color/white"
+                        android:contentDescription="Step 1" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_toEndOf="@id/step1_indicator"
+                        android:layout_marginStart="20dp"
+                        android:layout_alignTop="@id/step1_indicator"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Order Received"
+                            android:textColor="@color/text_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Your order is confirmed"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <!-- Step 2 -->
+                    <ImageView
+                        android:id="@+id/step2_indicator"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_below="@id/line1"
+                        android:background="@drawable/shape_circle_active"
+                        android:padding="8dp"
+                        android:src="@drawable/baseline_local_laundry_service_24"
+                        app:tint="@android:color/white"
+                        android:contentDescription="Step 2" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_toEndOf="@id/step2_indicator"
+                        android:layout_marginStart="20dp"
+                        android:layout_alignTop="@id/step2_indicator"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="In Process"
+                            android:textColor="@color/text_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Washing and drying"
+                            android:textColor="@color/brand_accent"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Step 3 -->
+                    <ImageView
+                        android:id="@+id/step3_indicator"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_below="@id/line2"
+                        android:background="@drawable/shape_circle_inactive"
+                        android:padding="8dp"
+                        android:src="@drawable/baseline_local_shipping_24"
+                        app:tint="@color/text_secondary"
+                        android:contentDescription="Step 3" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_toEndOf="@id/step3_indicator"
+                        android:layout_marginStart="20dp"
+                        android:layout_alignTop="@id/step3_indicator"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Delivering"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Out for delivery soon"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                </RelativeLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Support Section -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardSupport"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="24dp"
+        app:cardBackgroundColor="@color/bg_surface"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="8dp"
+        app:strokeWidth="0dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:padding="16dp">
 
-            <!-- Deep Royal Blue Call Icon Background -->
             <com.google.android.material.card.MaterialCardView
-                android:layout_width="56dp"
-                android:layout_height="56dp"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
                 app:cardBackgroundColor="@color/brand_primary"
-                app:cardCornerRadius="28dp"
-                app:cardElevation="0dp"
-                app:strokeWidth="0dp">
-
+                app:cardCornerRadius="26dp"
+                app:cardElevation="0dp">
                 <ImageView
                     android:layout_width="24dp"
-                    android:layout_height="19dp"
+                    android:layout_height="24dp"
                     android:layout_gravity="center"
                     android:src="@drawable/ic_call"
-                    app:tint="@android:color/white" />
+                    app:tint="@android:color/white"
+                    android:contentDescription="Call Support" />
             </com.google.android.material.card.MaterialCardView>
 
             <LinearLayout
@@ -229,23 +314,30 @@
                 android:layout_weight="1"
                 android:layout_marginStart="16dp"
                 android:orientation="vertical">
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Support"
+                    android:text="Need Help?"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Talk to us about your order"
+                    android:text="Talk to our support team"
                     android:textColor="@color/text_secondary"
-                    android:textSize="14sp" />
+                    android:textSize="13sp" />
             </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_contact_support"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Contact"
+                android:textAllCaps="false"
+                android:textColor="@color/brand_primary"
+                android:textStyle="bold" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 

@@ -1,5 +1,6 @@
 package com.example.myapplication;
 
+import android.database.Cursor;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -14,23 +15,49 @@ import java.util.List;
 
 public class NotificationsActivity extends AppCompatActivity {
 
+    private DatabaseHelper dbHelper;
+    private List<NotificationItem> items;
+    private NotificationAdapter adapter;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_notifications);
 
+        dbHelper = new DatabaseHelper(this);
+        items = new ArrayList<>();
+        adapter = new NotificationAdapter(items);
+
         findViewById(R.id.btn_back).setOnClickListener(v -> finish());
 
         RecyclerView rv = findViewById(R.id.rv_notifications);
         rv.setLayoutManager(new LinearLayoutManager(this));
-        
-        List<NotificationItem> items = new ArrayList<>();
-        items.add(new NotificationItem("Order Confirmed", "Your order #12345 has been confirmed.", "2m ago"));
-        items.add(new NotificationItem("Laundry Ready", "Your laundry is ready for pickup/delivery.", "1h ago"));
-        items.add(new NotificationItem("Special Offer", "Get 20% off on dry cleaning today!", "5h ago"));
-        items.add(new NotificationItem("Payment Success", "Payment for order #12344 was successful.", "1d ago"));
+        rv.setAdapter(adapter);
 
-        rv.setAdapter(new NotificationAdapter(items));
+        loadNotifications();
+        dbHelper.markNotificationsAsRead();
+    }
+
+    private void loadNotifications() {
+        items.clear();
+        Cursor cursor = dbHelper.getAllNotifications();
+        if (cursor != null && cursor.moveToFirst()) {
+            do {
+                String title = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_NOTIF_TITLE));
+                String message = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_NOTIF_MESSAGE));
+                String time = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_NOTIF_TIME));
+                items.add(new NotificationItem(title, message, time));
+            } while (cursor.moveToNext());
+            cursor.close();
+        }
+
+        // Add some default ones if empty
+        if (items.isEmpty()) {
+            items.add(new NotificationItem("Welcome to Laundry Group 8!", "Get your first wash with 30% off.", "Just now"));
+            items.add(new NotificationItem("Functional Notifications", "New orders will appear here automatically.", "System"));
+        }
+        
+        adapter.notifyDataSetChanged();
     }
 
     private static class NotificationItem {

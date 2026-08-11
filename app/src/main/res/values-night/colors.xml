@@ -20,4 +20,12 @@
     <color name="glass_white">#1AFFFFFF</color> <!-- Very subtle light overlay -->
     <color name="glass_border">#26FFFFFF</color>
     <color name="glass_border_dark">#4D000000</color>
+
+    <!-- Semantic Tints - Muted for Dark Mode -->
+    <color name="tint_blue_bg">#1E3A8A</color>
+    <color name="tint_blue_text">#7DD3FC</color>
+    <color name="tint_green_bg">#064E3B</color>
+    <color name="tint_green_text">#6EE7B7</color>
+    <color name="tint_red_bg">#450A0A</color>
+    <color name="tint_red_text">#F87171</color>
 </resources>

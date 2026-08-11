@@ -6,35 +6,33 @@ import android.view.View;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MoreServicesActivity extends AppCompatActivity {
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_more_services);
 
-        View btnBack = findViewById(R.id.btn_back);
-        if (btnBack != null) {
-            btnBack.setOnClickListener(v -> finish());
-        }
+        findViewById(R.id.btn_back).setOnClickListener(v -> finish());
 
-        // Setup order buttons
-        setupOrderButtons();
+        setupClick(R.id.service_bulk, "Bulk Family Wash", "WASH_FOLD");
+        setupClick(R.id.service_shoes, "Shoe Restoration", "DRY_CLEAN");
+        setupClick(R.id.service_curtains, "Curtain Refresh", "DRY_CLEAN");
+        setupClick(R.id.service_carpet, "Carpet Deep Clean", "IRONING");
+        setupClick(R.id.service_leather, "Leather Care", "DRY_CLEAN");
+        setupClick(R.id.service_duvet, "Duvet Cleaning", "WASH_FOLD");
+        setupClick(R.id.service_ironing_only, "Express Ironing", "IRONING");
+        setupClick(R.id.service_stains, "Stain Removal", "WASH_IRON");
     }
 
-    private void setupOrderButtons() {
-        if (findViewById(R.id.btn_order_shoe) != null) {
-            findViewById(R.id.btn_order_shoe).setOnClickListener(v -> startServiceDetail("Shoe Care"));
+    private void setupClick(int id, String name, String type) {
+        View v = findViewById(id);
+        if (v != null) {
+            v.setOnClickListener(view -> {
+                Intent intent = new Intent(this, ServiceDetailActivity.class);
+                intent.putExtra("SERVICE_NAME", name);
+                intent.putExtra("SERVICE_TYPE", type);
+                startActivity(intent);
+            });
         }
-        if (findViewById(R.id.btn_order_carpet) != null) {
-            findViewById(R.id.btn_order_carpet).setOnClickListener(v -> startServiceDetail("Carpet Cleaning"));
-        }
-        if (findViewById(R.id.btn_order_curtain) != null) {
-            findViewById(R.id.btn_order_curtain).setOnClickListener(v -> startServiceDetail("Curtain Cleaning"));
-        }
-    }
-
-    private void startServiceDetail(String serviceName) {
-        Intent intent = new Intent(this, ServiceDetailActivity.class);
-        intent.putExtra("SERVICE_NAME", serviceName);
-        startActivity(intent);
     }
 }
